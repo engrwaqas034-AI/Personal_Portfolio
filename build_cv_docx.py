@@ -432,5 +432,5 @@ def create_cv_docx(output_path, img_path):
 if __name__ == "__main__":
     out_dir = r"C:\Users\DELL\.gemini\antigravity\scratch\waqas-cv-portfolio"
     docx_path = os.path.join(out_dir, "Engr_Muhammad_Waqas_CV.docx")
-    photo_path = os.path.join(out_dir, "profile_photo.png")
+    photo_path = os.path.join(out_dir, "cv_profile_photo.png")
     create_cv_docx(docx_path, photo_path)
