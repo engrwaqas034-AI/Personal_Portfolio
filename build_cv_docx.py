@@ -82,7 +82,7 @@ def create_cv_docx(output_path, img_path):
 
     p_title = cell_text.add_paragraph()
     p_title.paragraph_format.space_after = Pt(4)
-    r_title = p_title.add_run("CIVIL ENGINEERING  |  BIM & VDC SPECIALIST  |  APPLIED AI & LLM ENGINEER")
+    r_title = p_title.add_run("CIVIL ENGINEER  |  BIM & VDC SPECIALIST  |  APPLIED AI & LLM ENGINEER")
     r_title.font.size = Pt(9.5)
     r_title.font.bold = True
     r_title.font.color.rgb = RGBColor(13, 148, 136)
@@ -96,6 +96,12 @@ def create_cv_docx(output_path, img_path):
     p_links = cell_text.add_paragraph()
     p_links.paragraph_format.space_after = Pt(6)
     
+    r_l0 = p_links.add_run("Web Portfolio: ")
+    r_l0.font.bold = True
+    r_l0.font.size = Pt(8.5)
+    r_l0.font.color.rgb = RGBColor(13, 148, 136)
+    p_links.add_run("engrwaqas034-ai.github.io/Personal_Portfolio   |   ")
+
     r_l1 = p_links.add_run("LinkedIn: ")
     r_l1.font.bold = True
     r_l1.font.size = Pt(8.5)
@@ -124,7 +130,7 @@ def create_cv_docx(output_path, img_path):
     p_summary.paragraph_format.space_after = Pt(10)
     p_summary.paragraph_format.line_spacing = 1.15
     r_sum = p_summary.add_run(
-        "Results-driven Civil Engineering Specialist, Manager Estate (Technical) at REDAMCO (Ministry of Railways), and Senior Infrastructure Professional "
+        "Results-driven Civil Engineer, Associate Estate (Technical) at REDAMCO (Ministry of Railways), and Senior Infrastructure Specialist "
         "with 15+ years of field execution, project management, and technical appraisal experience across public sector mega-railways (Pakistan Railways), "
         "GCC/Oman projects, and multi-story housing developments. Certified ISO 19650 Information Manager & BIM Specialist proficient in Revit, "
         "Navisworks Manage (4D/5D), Civil 3D, Primavera P6, and Autodesk Construction Cloud. Applied AI & LLM Engineer specializing in AI Agentic workflows (N8N), "
@@ -273,11 +279,11 @@ def create_cv_docx(output_path, img_path):
     add_heading_styled(doc, "PROFESSIONAL EXPERIENCE (15+ YEARS)")
 
     experiences = [
-        ("MANAGER ESTATE (TECHNICAL)", "REDAMCO — MINISTRY OF RAILWAYS", "Rawalpindi / Islamabad", "Dec 2025 – Present",
+        ("ASSOCIATE ESTATE (TECHNICAL)", "REDAMCO — MINISTRY OF RAILWAYS", "Rawalpindi / Islamabad", "Dec 2025 – Present",
          "Public Sector Corporate & Asset Management",
          [
              "Analyze technical feasibilities, execution strategies, and structural/infrastructural appraisals for major Ministry of Railways estate projects.",
-             "Assist the Senior Manager Estate and Business Development in strategic land monetization, commercial proposals, joint ventures, and revenue optimization.",
+             "Assist Senior Management and Business Development in strategic land monetization, commercial proposals, joint ventures, and revenue optimization.",
              "Perform technical risk assessments, lease compliance audits, and engineering evaluations on railway land assets across Pakistan.",
              "Implement digital project monitoring, GIS asset mapping, and BIM workflows to streamline real estate asset performance and commercial delivery."
          ]),

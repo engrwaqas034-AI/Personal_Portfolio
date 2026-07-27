@@ -127,7 +127,7 @@ def create_portfolio_docx(output_path, img_path):
     p_vis.paragraph_format.space_after = Pt(8)
     p_vis.paragraph_format.line_spacing = 1.15
     p_vis.add_run(
-        "Engr. Muhammad Waqas represents a new paradigm in the Built Environment: a Civil Engineer, Manager Estate (Technical) at REDAMCO (Ministry of Railways) "
+        "Engr. Muhammad Waqas represents a new paradigm in the Built Environment: an Associate Estate (Technical) at REDAMCO (Ministry of Railways) "
         "and Senior Infrastructure Specialist with 15+ years of hands-on field, infrastructure, and project management leadership who has systematically integrated "
         "Building Information Modeling (BIM / VDC), ISO 19650 Information Management, and Applied Artificial Intelligence (LLM & Agentic Workflows). "
         "With a proven background bridging corporate railway asset monetization, client-side megaprojects (Pakistan Railways), GCC industrial mega-structures "
@@ -255,10 +255,10 @@ def create_portfolio_docx(output_path, img_path):
 
     field_projects = [
         ("REDAMCO (Railway Estate Development & Marketing Company) — Ministry of Railways (Dec 2025 – Present)",
-         "Role: Manager Estate (Technical)  |  Public Sector Corporate & Asset Management",
+         "Role: Associate Estate (Technical)  |  Public Sector Corporate & Asset Management",
          [
-             "Performs technical appraisals, execution feasibility reviews, and engineering evaluations for Ministry of Railways real estate developments.",
-             "Assists Senior Manager Estate and Business Development in land monetization strategies, commercial joint ventures, and revenue optimization.",
+             "Performs technical appraisals, execution feasibility reviews, and engineering evaluations for Ministry of Railways estate projects.",
+             "Assists Senior Management and Business Development in land monetization strategies, commercial joint ventures, and revenue optimization.",
              "Conducts structural/infrastructural risk assessments and lease compliance audits on commercial railway assets across Pakistan."
          ]),
         ("Pakistan Railways Infrastructure & Railway Network Projects (May 2018 – 09th Dec 2025)",
