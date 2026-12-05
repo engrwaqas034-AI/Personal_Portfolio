@@ -112,7 +112,24 @@ b, strong { font-weight: 600; color: #fff; }
 .live-pill:hover { border-color: var(--teal); color: #fff; }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 38px; }
 
-.hero-visual { position: relative; min-height: 560px; }
+.hero-visual { position: relative; }
+.hv-stage { position: relative; min-height: 560px; }
+/* name plate under the portrait */
+.nameplate { position: relative; z-index: 2; margin: -58px -28px 0; text-align: center; }
+.np-name { margin: 0; padding-left: .16em; font-family: 'Cinzel', var(--serif); font-weight: 600; font-size: clamp(28px, 2.7vw, 40px); line-height: 1.1; letter-spacing: .16em; text-transform: uppercase;
+  background: linear-gradient(180deg, #FBF0CF 0%, #E6C674 48%, #B8923E 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 8px 22px rgba(217,182,93,.22)); }
+.np-rule { display: flex; align-items: center; gap: 12px; width: min(300px, 72%); margin: 12px auto 13px; }
+.np-rule::before, .np-rule::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(217,182,93,.75)); }
+.np-rule::after { background: linear-gradient(90deg, rgba(217,182,93,.75), transparent); }
+.np-rule i { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 12px rgba(217,182,93,.6); }
+.np-role { margin: 0; padding-left: .16em; font-size: clamp(10px, .82vw, 11.5px); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #D8D1C2; white-space: nowrap; }
+.np-role i { font-style: normal; color: var(--gold); margin: 0 .9em; opacity: .85; }
+@media (max-width: 1240px) {
+  .np-role { white-space: normal; line-height: 2.1; }
+  .np-g { display: block; }
+  .np-s { display: none; }
+}
 .halo { position: absolute; left: 50%; top: 46%; width: 92%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
   background: radial-gradient(circle, rgba(217,182,93,.32), rgba(217,182,93,.06) 55%, transparent 70%); filter: blur(8px); }
 .halo::after { content: ''; position: absolute; inset: 9%; border-radius: 50%; border: 1px solid rgba(241,220,160,.25); }
@@ -129,7 +146,7 @@ b, strong { font-weight: 600; color: #fff; }
 .float-card span { color: var(--muted); }
 .fc-1 { left: -6%; top: 22%; }
 .fc-2 { right: -4%; top: 46%; animation-delay: -2.5s; }
-.fc-3 { left: 2%; bottom: 12%; animation-delay: -5s; }
+.fc-3 { left: 2%; bottom: 21%; animation-delay: -5s; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
 .stats { list-style: none; padding: 0; margin: 64px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
@@ -309,8 +326,11 @@ b, strong { font-weight: 600; color: #fff; }
   .hero { padding-top: 120px; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-visual { min-height: 0; order: -1; max-width: 420px; margin: 0 auto; width: 100%; }
+  .hv-stage { min-height: 0; }
+  .nameplate { margin: -40px 0 0; }
+  .np-role { font-size: 11px; }
   .portrait { width: min(320px, 80%); }
-  .fc-1 { left: -2%; top: 18%; } .fc-2 { right: -2%; top: 50%; } .fc-3 { left: 0; bottom: 6%; }
+  .fc-1 { left: -2%; top: 18%; } .fc-2 { right: -2%; top: 50%; } .fc-3 { left: 0; bottom: 16%; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stats li:nth-child(3) { padding-left: 0; border-left: 0; }
   .stats li:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -339,6 +359,12 @@ b, strong { font-weight: 600; color: #fff; }
   .float-card b { font-size: 13px; }
   .float-card > i, .float-card img { width: 30px; height: 30px; }
   .fc-3 { display: none; }
+  .fc-1 { top: auto; bottom: 19%; left: -2%; }
+  .fc-2 { top: 37%; right: -2%; }
+  .np-name { font-size: clamp(20px, 6.2vw, 26px); letter-spacing: .1em; padding-left: .1em; white-space: nowrap; }
+  .np-role { white-space: normal; line-height: 2; font-size: 10.5px; letter-spacing: .14em; }
+  .np-g { display: block; }
+  .np-s { display: none; }
   .stats b { font-size: 40px; }
   .stats li { padding-right: 12px; }
   .stats li + li { padding-left: 14px; }
