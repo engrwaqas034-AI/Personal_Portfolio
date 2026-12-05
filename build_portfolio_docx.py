@@ -3,7 +3,7 @@ Builds Engr_Muhammad_Waqas_Portfolio.docx (then save/convert it to PDF).
 
 Run from this folder:  python build_portfolio_docx.py
 Brand: navy + champagne gold, matching the web portfolio and the CV.
-Images: assets/waqas-portrait.jpg and assets/print/*.jpg (ArchiNotch screens).
+Images: assets/waqas-cv.jpg (centred cover photo) and assets/print/*.jpg (ArchiNotch screens).
 """
 import os
 import docx
@@ -413,8 +413,8 @@ def create_standard_portfolio_docx(output_path, img_path):
         run(pp, cpt, 9.5, color=BODY)
 
     # =================================================== 6. APPLIED AI SYSTEMS
-    section_header(doc, "Applied AI for AEC", "Engineered AI & Software Systems")
-    body(doc, "Each system below removes a specific, repeated bottleneck in construction practice. Both are written in Python and developed against real project documentation rather than synthetic data.", 10, after=6)
+    section_header(doc, "Applied AI for AEC", "Engineered AI for Construction Claims")
+    body(doc, "This system removes a slow, repeated bottleneck in construction practice. It is written in Python and developed against real project documentation rather than synthetic data.", 10, after=6)
 
     sub_heading(doc, "Construction Claim & EOT Analyzer", 14, GOLD, before=6)
     p = para(doc, after=6)
@@ -433,27 +433,13 @@ def create_standard_portfolio_docx(output_path, img_path):
     label(doc, "Outcome")
     body(doc, "Turns a multi-day manual document review into an interrogable, evidence-linked assessment covering entitlement, delay events, critical-path disruption and dispute-resolution scoring. Built during the CITADEL–Edversity Tech Fellowship 2026.", 9.5, after=12)
 
-    sub_heading(doc, "AI BOQ & Quantity Generator", 14, GOLD, before=6)
-    p = para(doc, after=6)
-    run(p, "Automated take-off and bar bending schedule pipeline", 9.5, italic=True, color=MUTED)
-    label(doc, "The problem")
-    body(doc, "Quantity take-off from drawings and models is repetitive, error-prone and consumes estimator time that should go to rate build-up and commercial judgement.", 9.5, after=4)
-    label(doc, "How it was built")
-    for b in [
-        "Extraction of structural parameters directly from architectural inputs and BIM models.",
-        "Automated computation of concrete volumes and bar bending schedules (BBS).",
-        "Material take-off generation and export into estimation-ready spreadsheets.",
-    ]:
-        dash(doc, b, 9.5)
-    label(doc, "Outcome")
-    body(doc, "Shifts estimator effort from measurement to commercial analysis and reduces transcription error in the take-off chain. The same quantity logic grew into ArchiNotch's bill of quantities.", 9.5)
-
     # =================================================== 7. PROJECTS
-    section_header(doc, "Project portfolio", "Civil, BIM & Infrastructure Projects")
+    para(doc, after=0, before=10)
+    section_header(doc, "Project portfolio", "Civil, BIM & Infrastructure Projects", new_page=False)
     for title, tags, desc in [
         ("Government Primary School, Khyber Pakhtunkhwa — 3D/4D/5D BIM Delivery (BIMPACC)", "Revit  |  Navisworks 4D  |  Primavera P6  |  Twinmotion",
          "Full BIM lifecycle delivery: architectural and structural modelling in Revit, clash detection and 4D construction sequencing in Navisworks, and 5D cost tracking against Primavera P6. Coordinated clash resolution reduced site rework by approximately 15%."),
-        ("REDAMCO Railway Estate & Track Infrastructure", "Estate Appraisal  |  Track Engineering  |  GIS Land Survey  |  Feasibility",
+        ("REDAMCO Railway Estate & Development", "Estate Appraisal  |  Track Engineering  |  GIS Land Survey  |  Feasibility",
          "Technical project appraisals and land-monetisation feasibility studies on Ministry of Railways commercial assets; earlier, track renewals, station rehabilitation, bridge maintenance and GIS land mapping for Pakistan Railways."),
         ("Sohar Steel Mill Structure & Residential Villas, Oman", "Structural Steel  |  Precast Erection  |  RCC Slope Protection  |  GCC Delivery",
          "More than two years in Muscat and Sohar overseeing heavy structural steel mill framing, precast element erection, RCC slope protection, access ramps and batching plant coordination."),
@@ -469,8 +455,9 @@ def create_standard_portfolio_docx(output_path, img_path):
         run(p, tags, 8.5, bold=True, color=GOLD)
         body(doc, desc, 9.5, after=6)
 
-    # =================================================== 8. ISO 19650 + RECOGNITION
-    section_header(doc, "Information management", "ISO 19650 Delivery Framework")
+    # =================================================== 8. ISO 19650 (same page as the projects)
+    para(doc, after=0, before=10)
+    section_header(doc, "Information management", "ISO 19650 Delivery Framework", new_page=False)
     body(doc, "Certified Plannerly Information Manager at Levels 1, 2 and 3 (2025). The framework below is the delivery sequence applied on BIM/VDC appointments — from defining what the appointing party needs, through to verified asset handover.", 10, after=10)
     t = table(doc, 4, 2, [0.9, CONTENT_W - 0.9])
     for i, (num, title, desc) in enumerate([
@@ -494,21 +481,6 @@ def create_standard_portfolio_docx(output_path, img_path):
         pd = ct.add_paragraph()
         pd.paragraph_format.space_after = Pt(0)
         run(pd, desc, 9.5, color=BODY)
-
-    sub_heading(doc, "Speaking & Recognition", 15, NAVY, before=22)
-    for when, what, desc in [
-        ("Panellist  ·  22 Sep 2026", "The Impact Generation 2026 — Pathfinder CITADEL, Islamabad",
-         "“From Scroll to Impact”: how Gen Z can use technology — and AI in particular — to build products that create real social and economic value."),
-        ("Graduate  ·  2026", "CITADEL–Edversity Tech Fellowship — Applied AI & LLM Engineering",
-         "Built an AI construction claims and Extension-of-Time assessment system during the fellowship."),
-        ("Founder  ·  Nov 2026", "ArchiNotch launched worldwide",
-         "Solo-founded from Pakistan and launched with paid plans and a 15-day free trial — www.archinotch.com."),
-    ]:
-        p = para(doc, after=0, before=6, keep=True)
-        run(p, when.upper(), 8.5, bold=True, color=GOLD)
-        p = para(doc, after=1, keep=True)
-        run(p, what, 11, bold=True, color=NAVY, font='Georgia')
-        body(doc, desc, 9.5, after=4)
 
     # =================================================== 9. EXPERIENCE
     section_header(doc, "Career journey", "Professional Experience")
@@ -551,6 +523,21 @@ def create_standard_portfolio_docx(output_path, img_path):
         run(p, meta, 8.5, italic=True, color=MUTED)
         for b in bullets:
             dash(doc, b, 9.5)
+
+    sub_heading(doc, "Speaking & Recognition", 15, NAVY, before=18)
+    for when, what, desc in [
+        ("Panellist  ·  22 Sep 2026", "The Impact Generation 2026 — Pathfinder CITADEL, Islamabad",
+         "“From Scroll to Impact”: how Gen Z can use technology — and AI in particular — to build products that create real social and economic value."),
+        ("Graduate  ·  2026", "CITADEL–Edversity Tech Fellowship — Applied AI & LLM Engineering",
+         "Built an AI construction claims and Extension-of-Time assessment system during the fellowship."),
+        ("Founder  ·  Nov 2026", "ArchiNotch launched worldwide",
+         "Solo-founded from Pakistan and launched with paid plans and a 15-day free trial — www.archinotch.com."),
+    ]:
+        p = para(doc, after=0, before=6, keep=True)
+        run(p, when.upper(), 8.5, bold=True, color=GOLD)
+        p = para(doc, after=1, keep=True)
+        run(p, what, 11, bold=True, color=NAVY, font='Georgia')
+        body(doc, desc, 9.5, after=4)
 
     # =================================================== 10. QUALIFICATIONS & CONTACT
     section_header(doc, "Qualifications", "Education & Certifications")
@@ -607,4 +594,4 @@ def create_standard_portfolio_docx(output_path, img_path):
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
-    create_standard_portfolio_docx(os.path.join(here, "Engr_Muhammad_Waqas_Portfolio.docx"), os.path.join(here, "assets", "waqas-portrait.jpg"))
+    create_standard_portfolio_docx(os.path.join(here, "Engr_Muhammad_Waqas_Portfolio.docx"), os.path.join(here, "assets", "waqas-cv.jpg"))

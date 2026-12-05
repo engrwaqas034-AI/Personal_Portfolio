@@ -339,6 +339,7 @@ b, strong { font-weight: 600; color: #fff; }
   .work-grid { grid-template-columns: 1fr 1fr; }
   .w-feature { grid-column: 1 / -1; flex-direction: column; }
   .w-wide { grid-column: auto; }
+  .work-grid > .w-card:last-child { grid-column: 1 / -1; }
   .w-feature .w-media { min-height: 240px; }
   .iso { grid-template-columns: 1fr 1fr; }
   .iso li:nth-child(3) { border-left: 0; }
