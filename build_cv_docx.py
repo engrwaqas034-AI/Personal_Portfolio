@@ -192,7 +192,7 @@ def create_cv_docx(output_path, img_path):
     p.paragraph_format.space_after = Pt(5)
     run(p, "Founder, ArchiNotch  —  ", 10, bold=True, color=NAVY)
     add_link(p, ARCHINOTCH, "www.archinotch.com", size=10, bold=True)
-    run(p, "  (live: home design & build planning platform, 13 countries)", 9, color=MUTED)
+    run(p, "  (live in 13 countries)", 9, color=MUTED)
 
     p = c_txt.add_paragraph()
     p.paragraph_format.space_after = Pt(2)
@@ -217,6 +217,9 @@ def create_cv_docx(output_path, img_path):
     if os.path.exists(img_path):
         pi = c_img.paragraphs[0]
         pi.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        pi.paragraph_format.space_before = Pt(0)
+        pi.paragraph_format.space_after = Pt(0)
+        pi.paragraph_format.line_spacing = 1.0
         pi.add_run().add_picture(img_path, width=Inches(1.35))
 
     # ---------------- profile
