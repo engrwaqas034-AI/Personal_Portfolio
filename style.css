@@ -19,6 +19,7 @@
   --radius: 22px;
   --wrap: 1200px;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,10 +92,16 @@ b, strong { font-weight: 600; color: #fff; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-text b { font-size: 15px; }
 .brand-text small { font-size: 12px; color: var(--dim); letter-spacing: .04em; }
-.links { display: flex; align-items: center; gap: 6px; }
+.links { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .links a:not(.btn) { color: var(--muted); font-size: 14.5px; font-weight: 500; padding: 8px 12px; border-radius: 999px; transition: color .25s, background .25s; }
 .links a:not(.btn):hover, .links a.active { color: #fff; background: rgba(255,255,255,.06); }
 .nav-cta { margin-left: 8px; }
+.nav-tools { display: flex; align-items: center; gap: 10px; }
+.theme-toggle { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--text); cursor: pointer; display: grid; place-items: center; font-size: 16px; transition: border-color .25s, color .25s, transform .35s var(--ease); }
+.theme-toggle:hover { border-color: var(--gold); color: var(--gold-2); transform: rotate(-14deg); }
+.theme-toggle .fa-moon { display: none; }
+[data-theme="light"] .theme-toggle .fa-sun { display: none; }
+[data-theme="light"] .theme-toggle .fa-moon { display: inline-block; }
 .menu { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; cursor: pointer; position: relative; }
 .menu span { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--text); transition: transform .35s var(--ease), top .35s; }
 .menu span:first-child { top: 17px; } .menu span:last-child { top: 25px; }
@@ -383,4 +390,69 @@ b, strong { font-weight: 600; color: #fff; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
+}
+
+/* =====================================================================
+   Light theme (ivory + navy + deep gold) — switched with the sun / moon button
+   ===================================================================== */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F7F4EC;
+  --bg-2: #EFEADF;
+  --bg-3: #E6E0D2;
+  --line: rgba(20, 24, 43, 0.10);
+  --line-2: rgba(20, 24, 43, 0.18);
+  --text: #1C2233;
+  --muted: #535B6E;
+  --dim: #737A8A;
+  --gold: #94701F;
+  --gold-2: #8A6A0A;
+  --gold-deep: #6E5208;
+  --teal: #0E9C86;
+}
+[data-theme="light"] body { transition: background-color .4s, color .4s; }
+[data-theme="light"] a:hover,
+[data-theme="light"] .btn-ghost:hover,
+[data-theme="light"] .live-pill:hover,
+[data-theme="light"] .chip:hover,
+[data-theme="light"] .dl:hover,
+[data-theme="light"] .contact-links a:hover { color: #14182B; }
+[data-theme="light"] b, [data-theme="light"] strong,
+[data-theme="light"] .h3,
+[data-theme="light"] .display, [data-theme="light"] .title,
+[data-theme="light"] .w-body h3, [data-theme="light"] .b-quote p { color: #14182B; }
+[data-theme="light"] .grain { opacity: .035; }
+[data-theme="light"] .btn-gold,
+[data-theme="light"] .chip.on { background: linear-gradient(135deg, #F1DCA0, #D9B65D 55%, #A8873A); color: #17130A; border-color: #C9A64D; }
+[data-theme="light"] .btn-gold { box-shadow: 0 10px 26px -12px rgba(168,135,58,.65); }
+[data-theme="light"] .btn-ghost { background: rgba(255,255,255,.65); }
+[data-theme="light"] .tags span { background: rgba(20,24,43,.04); }
+[data-theme="light"] .nav.scrolled { background: rgba(247,244,236,.85); }
+[data-theme="light"] .links a:not(.btn):hover, [data-theme="light"] .links a.active { color: #14182B; background: rgba(20,24,43,.06); }
+[data-theme="light"] .hero-glow { background: radial-gradient(40% 45% at 72% 30%, rgba(217,182,93,.22), transparent 70%), radial-gradient(35% 40% at 15% 10%, rgba(61,90,217,.08), transparent 70%); }
+[data-theme="light"] .halo { background: radial-gradient(circle, rgba(217,182,93,.38), rgba(217,182,93,.10) 55%, transparent 70%); }
+[data-theme="light"] .halo::after { border-color: rgba(148,112,31,.28); }
+[data-theme="light"] .portrait img { filter: drop-shadow(0 26px 34px rgba(20,24,43,.22)); }
+[data-theme="light"] .np-name { background: linear-gradient(180deg, #B8923E 0%, #8A6A0A 55%, #5E4506 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 6px 16px rgba(138,106,10,.18)); }
+[data-theme="light"] .np-role { color: #3A4256; }
+[data-theme="light"] .float-card { background: rgba(255,255,255,.86); box-shadow: 0 18px 36px -18px rgba(20,24,43,.35); }
+[data-theme="light"] .track span { color: #3A4256; }
+[data-theme="light"] .card,
+[data-theme="light"] .b-card,
+[data-theme="light"] .w-card { box-shadow: 0 1px 2px rgba(20,24,43,.04), 0 12px 30px -18px rgba(20,24,43,.18); }
+[data-theme="light"] .card { background: linear-gradient(160deg, rgba(255,255,255,.92), rgba(255,255,255,.7)); }
+[data-theme="light"] .b-card { background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(217,182,93,.14), transparent 40%), linear-gradient(160deg, rgba(255,255,255,.92), rgba(255,255,255,.7)); }
+[data-theme="light"] .w-card { background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 0%), rgba(217,182,93,.12), transparent 40%), linear-gradient(160deg, rgba(255,255,255,.92), rgba(255,255,255,.7)); }
+[data-theme="light"] .b-quote { background: linear-gradient(120deg, rgba(217,182,93,.22), rgba(217,182,93,.06)); }
+[data-theme="light"] .browser { box-shadow: 0 40px 80px -40px rgba(20,24,43,.45), 0 0 0 1px rgba(148,112,31,.12); }
+[data-theme="light"] .browser-bar span { background: rgba(20,24,43,.05); }
+[data-theme="light"] .steps-grid li { background: rgba(255,255,255,.75); color: #2A3142; }
+[data-theme="light"] .mini li,
+[data-theme="light"] .t-body ul { color: #3A4256; }
+[data-theme="light"] .iso li { background: rgba(255,255,255,.7); }
+[data-theme="light"] .dl { background: rgba(255,255,255,.75); }
+[data-theme="light"] .contact-card { background: radial-gradient(80% 120% at 50% 0%, rgba(217,182,93,.18), transparent 60%), rgba(255,255,255,.6); }
+@media (max-width: 960px) {
+  [data-theme="light"] .nav { background: rgba(247,244,236,.9); }
+  [data-theme="light"] .links { background: rgba(247,244,236,.98); }
 }

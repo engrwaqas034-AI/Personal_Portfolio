@@ -14,6 +14,23 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // Light / dark theme (remembered on this device)
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const syncTheme = () => {
+    const light = root.getAttribute('data-theme') === 'light';
+    if (themeBtn) { themeBtn.setAttribute('aria-pressed', String(light)); themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme'); }
+    if (metaTheme) metaTheme.setAttribute('content', light ? '#F7F4EC' : '#0A0D18');
+  };
+  syncTheme();
+  if (themeBtn) themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* storage blocked: theme still switches for this visit */ }
+    syncTheme();
+  });
+
   // Mobile menu
   const menu = document.getElementById('menu');
   const links = document.getElementById('links');
