@@ -1,129 +1,86 @@
-// Interactive Scripts for Engr. Muhammad Waqas Portfolio
+// Muhammad Waqas — portfolio interactions (no libraries)
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav');
+  const progress = document.querySelector('.progress');
 
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Navbar Scroll Effect
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.style.background = 'rgba(11, 15, 25, 0.95)';
-            navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.5)';
-        } else {
-            navbar.style.background = 'rgba(11, 15, 25, 0.85)';
-            navbar.style.boxShadow = 'none';
-        }
+  // Nav background + reading progress
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 24);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (progress) progress.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const menu = document.getElementById('menu');
+  const links = document.getElementById('links');
+  const setMenu = (open) => { links.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+  links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  // Reveal on scroll
+  const items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) items.forEach((el) => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach((el, i) => { el.style.transitionDelay = `${Math.min((i % 4) * 70, 210)}ms`; io.observe(el); });
+  }
+
+  // Active section in the nav
+  const sections = ['archinotch', 'about', 'work', 'experience', 'education', 'contact'].map((id) => document.getElementById(id)).filter(Boolean);
+  const navLinks = [...links.querySelectorAll('a[href^="#"]')];
+  if ('IntersectionObserver' in window) {
+    const so = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((s) => so.observe(s));
+  }
+
+  // Count-up numbers
+  const counters = document.querySelectorAll('[data-count]');
+  const count = (el) => {
+    const end = Number(el.dataset.count); const t0 = performance.now(); const dur = 1400;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  if (!reduce && 'IntersectionObserver' in window) {
+    const co = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { count(e.target); co.unobserve(e.target); } }), { threshold: 0.6 });
+    counters.forEach((c) => co.observe(c));
+  }
+
+  // Project filter
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.w-card');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    chips.forEach((c) => { c.classList.toggle('on', c === chip); c.setAttribute('aria-selected', String(c === chip)); });
+    const f = chip.dataset.filter;
+    cards.forEach((card) => card.classList.toggle('hide', f !== 'all' && card.dataset.cat !== f));
+  }));
+
+  // Spotlight that follows the pointer on cards
+  document.querySelectorAll('.b-card, .w-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
     });
+  });
 
-    // 2. Mobile Nav Toggle
-    const navToggle = document.getElementById('nav-toggle');
-    const navMenu = document.getElementById('nav-menu');
-    if (navToggle && navMenu) {
-        navToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
-    }
-});
-
-// 3. Project Tab Filter Logic
-function filterProjects(category) {
-    const buttons = document.querySelectorAll('.tab-btn');
-    buttons.forEach(btn => btn.classList.remove('active'));
-
-    // Set active button
-    event.currentTarget.classList.add('active');
-
-    const cards = document.querySelectorAll('.project-card');
-    cards.forEach(card => {
-        const cat = card.getAttribute('data-category');
-        if (category === 'all' || cat === category) {
-            card.style.display = 'flex';
-            card.style.opacity = '1';
-        } else {
-            card.style.display = 'none';
-            card.style.opacity = '0';
-        }
+  // Magnetic buttons (mouse only)
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.magnetic').forEach((b) => {
+      b.addEventListener('pointermove', (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
     });
-}
-
-// 4. Modal Data & Logic
-const modalData = {
-    'ai-architect': {
-        title: 'AI-Architect — Generative AI Layout & BIM Engine',
-        subtitle: 'Generative Architecture & CAD/BIM Automation Platform',
-        github: 'https://github.com/engrwaqas034-AI/AI-Architect',
-        details: `
-            <p><strong>Core Concept:</strong> AI-Architect is an advanced generative design system built with Python, spatial Constraint Satisfaction Problem (CSP) algorithms, and parametric SVG/BIM export modules.</p>
-            <br>
-            <h4>Key Features & Architecture:</h4>
-            <ul>
-                <li><strong>Plot & Setback Calculation:</strong> Computes mandatory setback boundaries according to local building authority bylaws.</li>
-                <li><strong>Generative Layout Engine:</strong> Places living rooms, bedrooms, kitchens, and circulation corridors with zero room overlapping and optimal natural light orientation.</li>
-                <li><strong>Multi-Floor & CAD Exporter:</strong> Generates multi-floor plans and exports vector-accurate DXF / IFC coordinate structures for direct import into AutoCAD & Revit.</li>
-            </ul>
-        `
-    },
-    'claim-analyzer': {
-        title: 'Construction_Claim_Analyzer — LLM & RAG Claim System',
-        subtitle: 'AI-Powered FIDIC Contract & Delay Analysis',
-        github: 'https://github.com/engrwaqas034-AI/Construction_Claim_Analyzer',
-        details: `
-            <p><strong>Core Concept:</strong> A specialized LLM & Retrieval-Augmented Generation (RAG) platform that audits construction project delay claims, Extension of Time (EOT) applications, and FIDIC contract disputes.</p>
-            <br>
-            <h4>Key Features & Architecture:</h4>
-            <ul>
-                <li><strong>Contractual Vector DB:</strong> Embeds FIDIC General Conditions of Contract, project baseline schedules (Primavera P6), daily site logs, and IPCs into a semantic search index.</li>
-                <li><strong>Delay Attribution Matrix:</strong> Automatically identifies critical path delays, contractor/client risk allocation, and generates legal/engineering risk scores.</li>
-                <li><strong>Rapid Audit:</strong> Audits 500+ page claim submissions in minutes, outputting structured executive summaries and vulnerability reports.</li>
-            </ul>
-        `
-    },
-    'boq-generator': {
-        title: 'AI BOQ & Quantity Surveying Generator',
-        subtitle: 'Automated BOQ, BBS & Cost Estimation Pipeline',
-        github: 'https://github.com/engrwaqas034-AI',
-        details: `
-            <p><strong>Core Concept:</strong> An automated AI quantity surveying pipeline that calculates concrete volumes, steel reinforcement Bar Bending Schedules (BBS), and material take-offs directly from BIM schemas and structural parameters.</p>
-            <br>
-            <h4>Key Features & Architecture:</h4>
-            <ul>
-                <li><strong>Automated Take-Off:</strong> Parses structural drawings to compute foundation, column, beam, and slab quantities automatically.</li>
-                <li><strong>Revit API Integration:</strong> Connects directly with Autodesk Revit models to extract live material schedules.</li>
-                <li><strong>Excel & Cost Database Linkage:</strong> Outputs formatted Bills of Quantities (BOQs) linked with unit rate cost databases for rapid tender preparation.</li>
-            </ul>
-        `
-    }
-};
-
-function openProjectModal(projectId) {
-    const modal = document.getElementById('project-modal');
-    const modalContent = document.getElementById('modal-content');
-    const data = modalData[projectId];
-
-    if (data && modal && modalContent) {
-        modalContent.innerHTML = `
-            <div style="color: var(--primary-light); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem;">${data.subtitle}</div>
-            <h2 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--text-main); margin-bottom: 1rem;">${data.title}</h2>
-            <div style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">${data.details}</div>
-            <div style="margin-top: 2rem;">
-                <a href="${data.github}" target="_blank" class="btn btn-primary">
-                    <i class="fa-brands fa-github"></i> Open Repository on GitHub
-                </a>
-            </div>
-        `;
-        modal.classList.add('active');
-    }
-}
-
-function closeProjectModal() {
-    const modal = document.getElementById('project-modal');
-    if (modal) {
-        modal.classList.remove('active');
-    }
-}
-
-// Close modal when clicking outside
-window.addEventListener('click', (e) => {
-    const modal = document.getElementById('project-modal');
-    if (e.target === modal) {
-        closeProjectModal();
-    }
-});
+  }
+})();
