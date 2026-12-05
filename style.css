@@ -120,7 +120,7 @@ b, strong { font-weight: 600; color: #fff; }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 38px; }
 
 .hero-visual { position: relative; }
-.hv-stage { position: relative; min-height: 560px; }
+.hv-stage { position: relative; min-height: 560px; container-type: inline-size; }
 /* name plate under the portrait */
 .nameplate { position: relative; z-index: 2; margin: -58px -28px 0; text-align: center; }
 .np-name { margin: 0; padding-left: .16em; font-family: 'Cinzel', var(--serif); font-weight: 600; font-size: clamp(28px, 2.7vw, 40px); line-height: 1.1; letter-spacing: .16em; text-transform: uppercase;
@@ -151,13 +151,19 @@ b, strong { font-weight: 600; color: #fff; }
 .float-card > i { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(217,182,93,.14); color: var(--gold-2); font-size: 16px; }
 .float-card b { display: block; font-size: 14px; }
 .float-card span { color: var(--muted); }
-/* the two top tags sit beside the head, never on the face or body */
-.fc-1 { left: -11%; top: 8%; }
-.fc-2 { right: -16%; top: 20%; animation-delay: -2.5s; }
+/* ArchiNotch tag sits beside the ear; ISO tag rests just above the right shoulder.
+   p = portrait width = min(440px, 100cqw): ear centre is .35p from the top, shoulder top .539p.
+   (The plain % lines are fallbacks for old browsers without container units.) */
+.float-card { width: max-content; }
+.fc-1 { right: 78%; top: 22%; right: calc(50% + .22 * min(440px, 100cqw)); top: calc(.35 * min(440px, 100cqw) - 31px); }
+.fc-2 { left: 76%; top: 30%; left: calc(50% + .175 * min(440px, 100cqw)); top: calc(.539 * min(440px, 100cqw) - 68px); animation-delay: -2.5s; }
 .fc-3 { left: 2%; bottom: 21%; animation-delay: -5s; }
 @media (max-width: 1379px) {
   .fc-more { display: none; }
-  .fc-2 { right: -4%; top: 22%; }
+}
+@media (max-width: 1100px) and (min-width: 961px) {
+  .float-card { padding: 10px 13px; gap: 10px; }
+  .float-card > i, .float-card img { width: 32px; height: 32px; }
 }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
@@ -342,7 +348,9 @@ b, strong { font-weight: 600; color: #fff; }
   .nameplate { margin: -40px 0 0; }
   .np-role { font-size: 11px; }
   .portrait { width: min(320px, 80%); }
-  .fc-1 { left: -6%; top: 10%; } .fc-2 { right: -1%; top: 24%; } .fc-3 { left: 0; bottom: 16%; }
+  .fc-1 { right: calc(50% + .22 * min(320px, 80cqw)); top: calc(.35 * min(320px, 80cqw) - 31px); }
+  .fc-2 { left: calc(50% + .175 * min(320px, 80cqw)); top: calc(.539 * min(320px, 80cqw) - 68px); }
+  .fc-3 { left: 0; bottom: 16%; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stats li:nth-child(3) { padding-left: 0; border-left: 0; }
   .stats li:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -373,8 +381,8 @@ b, strong { font-weight: 600; color: #fff; }
   .float-card span { font-size: 11.5px; }
   .float-card > i, .float-card img { width: 28px; height: 28px; }
   .fc-3 { display: none; }
-  .fc-1 { left: -3%; top: 11%; }
-  .fc-2 { right: -3%; top: 25%; }
+  .fc-1 { top: calc(.35 * min(320px, 80cqw) - 24px); }
+  .fc-2 { top: calc(.539 * min(320px, 80cqw) - 56px); }
   .np-name { font-size: clamp(20px, 6.2vw, 26px); letter-spacing: .1em; padding-left: .1em; white-space: nowrap; }
   .np-role { white-space: normal; line-height: 2; font-size: 10.5px; letter-spacing: .14em; }
   .np-g { display: block; }
@@ -398,7 +406,8 @@ b, strong { font-weight: 600; color: #fff; }
   .float-card > i { font-size: 12px; }
   .float-card b { font-size: 11px; }
   .float-card span { font-size: 10.5px; }
-  .fc-1 { left: max(-5%, -14px); }
+  .fc-1 { right: calc(50% + .22 * min(320px, 80cqw) - 5px); top: calc(.35 * min(320px, 80cqw) - 20px); }
+  .fc-2 { top: calc(.539 * min(320px, 80cqw) - 49px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
