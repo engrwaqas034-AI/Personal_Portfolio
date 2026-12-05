@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Muhammad Waqas — BIM Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --bg: #0A0D18; --bg-2: #0E1322; --bg-3: #131A2E;
+    --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.16);
+    --text: #ECE8DF; --muted: #A9B0C0; --dim: #7D869A;
+    --gold: #D9B65D; --gold-2: #F1DCA0; --gold-deep: #A8873A;
+    --serif: 'Instrument Serif', Georgia, serif; --sans: 'Inter', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body { font-family: var(--sans); color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  .slide { position: relative; width: 1280px; height: 720px; overflow: hidden; page-break-after: always; break-after: page;
+    background:
+      radial-gradient(46% 60% at 82% 18%, rgba(217,182,93,.10), transparent 70%),
+      radial-gradient(40% 50% at 6% 96%, rgba(61,90,217,.10), transparent 70%),
+      linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px) 0 0 / 64px 64px,
+      var(--bg); }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+
+  /* header + footer */
+  .hd { position: absolute; left: 56px; right: 56px; top: 22px; height: 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mono { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(217,182,93,.6); display: grid; place-items: center; font-family: 'Cinzel', serif; font-weight: 600; font-size: 13px; color: var(--gold-2); letter-spacing: .04em; }
+  .brand b { display: block; font-size: 13.5px; font-weight: 600; letter-spacing: .01em; }
+  .brand small { display: block; font-size: 10.5px; color: var(--dim); letter-spacing: .16em; text-transform: uppercase; }
+  .tabs { display: flex; gap: 6px; font-size: 12.5px; color: var(--muted); }
+  .tabs span { padding: 6px 12px; border-radius: 999px; }
+  .tabs .on { color: #17130A; background: linear-gradient(135deg, var(--gold-2), var(--gold) 60%, var(--gold-deep)); font-weight: 600; }
+  .ft { position: absolute; left: 56px; right: 56px; bottom: 18px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--dim); letter-spacing: .02em; }
+  .ft .pg { font-family: var(--serif); font-size: 17px; color: var(--gold-2); letter-spacing: 0; }
+  .ft .links { display: flex; gap: 18px; }
+  .ft .links a { color: var(--muted); }
+  .ft .links a:hover { color: var(--gold-2); }
+
+  /* type */
+  .kicker { font-size: 11.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px; }
+  .title { font-family: var(--serif); font-weight: 400; font-size: 54px; line-height: 1; margin: 0; color: #F6F2E9; letter-spacing: -.01em; }
+  .title em { color: var(--gold-2); }
+  .lead { font-size: 15px; line-height: 1.62; color: #C9CEDA; margin: 0; }
+  .p { font-size: 13.4px; line-height: 1.6; color: #BFC5D2; margin: 0; }
+  .h4 { font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 0; }
+  .tags span { font-size: 11.5px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); background: rgba(255,255,255,.03); }
+  .tags .g { border-color: rgba(217,182,93,.5); color: var(--gold-2); }
+  .card { border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.015)); padding: 20px 22px; }
+  .rule { width: 56px; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); margin: 16px 0; }
+
+  /* frames for images */
+  .fr { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); background: var(--bg-3); box-shadow: 0 24px 50px -28px rgba(0,0,0,.9); }
+  .fr img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+  .fr.white { background: #fff; }
+  .fr.white img, .fr.contain img { object-fit: contain; }
+  .fr.clear { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+  .fr figcaption { position: absolute; left: 10px; bottom: 10px; font-size: 10.5px; padding: 4px 10px; border-radius: 999px; background: rgba(10,13,24,.82); border: 1px solid var(--line-2); color: var(--text); letter-spacing: .02em; }
+  .content { position: absolute; left: 56px; right: 56px; top: 92px; bottom: 58px; }
+
+  /* cover */
+  .cover .halo { position: absolute; right: 70px; top: 70px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(217,182,93,.30), rgba(217,182,93,.06) 55%, transparent 70%); }
+  .cover .halo::after { content: ''; position: absolute; inset: 9%; border-radius: 50%; border: 1px solid rgba(241,220,160,.22); }
+  .cover .me { position: absolute; right: 120px; bottom: 0; width: 460px; }
+  .cover .left { position: absolute; left: 56px; top: 118px; width: 640px; }
+  .cover .big { font-family: var(--serif); font-size: 104px; line-height: .92; margin: 0; color: #F6F2E9; letter-spacing: -.01em; }
+  .cover .big em { color: var(--gold-2); }
+  .np-name { font-family: 'Cinzel', serif; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin: 30px 0 0;
+    background: linear-gradient(180deg, #FBF0CF 0%, #E6C674 48%, #B8923E 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 36px; line-height: 1.1; }
+  .np-role { font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #D8D1C2; margin: 12px 0 0; }
+  .np-role i { font-style: normal; color: var(--gold); margin: 0 .8em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,.035); color: var(--text); }
+  .chip b { color: var(--gold-2); font-weight: 600; }
+  .badge { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(19,26,46,.82); border: 1px solid var(--line-2); font-size: 12px; line-height: 1.35; box-shadow: 0 18px 36px -18px rgba(0,0,0,.8); }
+  .badge .ic { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: rgba(217,182,93,.14); color: var(--gold-2); font-family: var(--serif); font-size: 16px; }
+  .badge b { display: block; font-size: 13px; }
+  .badge span { color: var(--muted); }
+
+  /* stat tiles */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stat { border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; background: rgba(255,255,255,.03); }
+  .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1; color: var(--gold-2); }
+  .stat span { display: block; font-size: 11.8px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+
+  /* lists */
+  .edu { list-style: none; margin: 0; padding: 0; }
+  .edu li { padding: 11px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 78px 1fr; gap: 14px; }
+  .edu li:first-child { border-top: 0; padding-top: 2px; }
+  .edu .y { color: var(--gold-2); font-size: 12px; font-weight: 600; padding-top: 2px; }
+  .edu b { display: block; font-size: 13.6px; font-weight: 600; }
+  .edu small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .tl { list-style: none; margin: 0; padding: 0 0 0 18px; position: relative; }
+  .tl::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(var(--gold), var(--line) 50%); }
+  .tl li { position: relative; padding: 0 0 10px; }
+  .tl li::before { content: ''; position: absolute; left: -18px; top: 5px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--gold); background: var(--bg); }
+  .tl li:first-child::before { background: var(--gold); }
+  .tl .d { font-size: 11px; color: var(--gold-2); font-weight: 600; letter-spacing: .02em; }
+  .tl b { display: block; font-size: 13.2px; font-weight: 600; margin-top: 1px; }
+  .tl small { display: block; font-size: 11.6px; color: var(--muted); }
+  .cert { list-style: none; margin: 0; padding: 0; }
+  .cert li { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
+  .cert li:first-child { border-top: 0; padding-top: 0; }
+  .cert b { font-size: 13.4px; font-weight: 600; }
+  .cert small { display: block; font-size: 11.8px; color: var(--muted); margin-top: 2px; }
+  .cert .y { font-size: 12px; color: var(--gold-2); font-weight: 600; white-space: nowrap; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .sk { border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.015)); }
+  .sk .n { font-family: var(--serif); font-size: 22px; color: var(--gold); line-height: 1; }
+  .sk h3 { margin: 12px 0 8px; font-size: 15.5px; font-weight: 600; }
+  .sk p { margin: 0; font-size: 12.4px; line-height: 1.55; color: #BFC5D2; }
+
+  /* certificate wall */
+  .wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .wall figure { margin: 0; }
+  .wall .fr { height: 186px; background: #F4F2EC; }
+  .wall .fr img { object-fit: contain; }
+  .wall figcaption { position: static; margin-top: 7px; font-size: 10.8px; color: var(--muted); line-height: 1.35; padding: 0; border: 0; background: none; }
+  .wall figcaption b { display: block; color: var(--text); font-size: 11.4px; font-weight: 600; }
+
+  /* contact */
+  .contact-list { list-style: none; margin: 30px 0 0; padding: 0; }
+  .contact-list li { display: grid; grid-template-columns: 150px 1fr; padding: 15px 0; border-top: 1px solid var(--line); font-size: 17px; }
+  .contact-list li:last-child { border-bottom: 1px solid var(--line); }
+  .contact-list span { color: var(--dim); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; padding-top: 3px; }
+  .contact-list a { color: var(--gold-2); }
+</style>
+</head>
+<body>
+
+<!-- ===================================================== 01 COVER -->
+<section class="slide cover">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span class="on">Cover</span><span>About</span><span>Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="halo"></div>
+  <img class="me" src="img/waqas-cutout.webp" alt="Muhammad Waqas">
+  <div class="badge" style="right:56px; top:300px;"><div class="ic">◆</div><div><b>ISO 19650</b><span>Information Manager L1–L3</span></div></div>
+  <div class="badge" style="left:604px; top:270px;"><div class="ic">4D</div><div><b>Revit · Navisworks</b><span>Model, clash &amp; 4D/5D</span></div></div>
+  <div class="left">
+    <p class="kicker">BIM &amp; VDC · ISO 19650 · 4D / 5D</p>
+    <h1 class="big">BIM Engineer<br><em>Portfolio.</em></h1>
+    <p class="np-name">Muhammad Waqas</p>
+    <p class="np-role">Civil Engineer<i>|</i>BIM &amp; VDC Specialist<i>|</i>Applied AI &amp; LLM Engineer</p>
+    <div class="chips">
+      <span class="chip"><b>Tel</b> +92 345 5862998</span>
+      <a class="chip" href="mailto:engrwaqas034@gmail.com"><b>Email</b> engrwaqas034@gmail.com</a>
+      <a class="chip" href="https://www.linkedin.com/in/muhammad-waqas-27b232214/"><b>in</b> linkedin.com/in/muhammad-waqas-27b232214</a>
+      <a class="chip" href="https://engrwaqas034-ai.github.io/Personal_Portfolio/"><b>Web</b> engrwaqas034-ai.github.io/Personal_Portfolio</a>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">01</span><span>Islamabad, Pakistan</span><span></span></div>
+</section>
+
+<!-- ===================================================== 02 INTRODUCTION -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span class="on">About</span><span>Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content" style="display:grid; grid-template-columns: 1fr 360px; gap: 48px;">
+    <div style="display:flex; flex-direction:column;">
+      <p class="kicker">About</p>
+      <h2 class="title">Introduction<em>.</em></h2>
+      <div class="rule"></div>
+      <p class="lead">Civil Engineer with <b style="color:#fff">15+ years</b> in construction, infrastructure and railways, including more than two years in the GCC (Oman), working with clients, consultants and contractors.</p>
+      <p class="lead" style="margin-top:12px">After years on site, I moved into BIM through a Post Graduate Diploma in BIM &amp; Construction Management. I now work in Revit, Navisworks, 4D/5D BIM, clash detection, BIM coordination, VDC and ISO 19650-compliant information delivery for clients, consultants and contractors — resolving conflicts early, optimising cost and producing as-built documentation that makes projects run better.</p>
+      <p class="lead" style="margin-top:12px">Today I am Associate Estate (Technical) at REDAMCO, Ministry of Railways, and founder of <a href="https://www.archinotch.com" style="color:var(--gold-2)">ArchiNotch</a>, a home design and build planning platform.</p>
+      <div class="stats" style="margin-top:auto">
+        <div class="stat"><b>15+</b><span>years in construction, infrastructure &amp; railways</span></div>
+        <div class="stat"><b>7 yrs 7 mos</b><span>Pakistan Railways — client / government</span></div>
+        <div class="stat"><b>2 yrs 5 mos</b><span>GCC — Oman, heavy steel &amp; villas</span></div>
+        <div class="stat"><b>L1–L3</b><span>ISO 19650 Information Manager (Plannerly)</span></div>
+      </div>
+    </div>
+    <figure class="fr" style="margin:0; height:100%; border-color: rgba(217,182,93,.35);"><img src="img/waqas-portrait.jpg" alt="Muhammad Waqas" style="object-position: 50% 20%"></figure>
+  </div>
+  <div class="ft"><span class="pg">02</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 03 EDUCATION & EXPERIENCE -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span class="on">About</span><span>Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content" style="display:grid; grid-template-columns: 1fr 1fr; gap: 36px;">
+    <div style="display:flex; flex-direction:column;">
+      <p class="kicker">About</p>
+      <h2 class="title">Education &amp; <em>experience.</em></h2>
+      <div class="card" style="margin-top:22px;">
+        <p class="h4">Education</p>
+        <ul class="edu">
+          <li><span class="y">2025 – 26</span><div><b>Applied AI &amp; LLM Engineering — Tech Fellowship</b><small>CITADEL–Edversity, Islamabad</small></div></li>
+          <li><span class="y">2025</span><div><b>Post Graduate Diploma — BIM &amp; Construction Management</b><small>BRAINS Institute, Peshawar</small></div></li>
+          <li><span class="y">2019</span><div><b>BS (Hons) Civil Technology</b><small>Preston University Kohat — Islamabad Campus</small></div></li>
+          <li><span class="y">2015</span><div><b>Bachelor of Arts</b><small>University of Sargodha</small></div></li>
+          <li><span class="y">2009</span><div><b>Diploma of Associate Engineer (DAE) — Civil</b><small>Government College of Technology, Rasul</small></div></li>
+        </ul>
+      </div>
+      <div class="tags" style="margin-top:auto">
+        <span class="g">15+ years overall</span><span>7 yrs 7 mos client / government</span><span>2 yrs 5 mos GCC (Oman)</span><span>6+ yrs private sector</span>
+      </div>
+    </div>
+    <div class="card" style="padding:22px 24px;">
+      <p class="h4">Experience</p>
+      <ul class="tl" style="margin-top:12px">
+        <li><span class="d">2026 – Present</span><b>Founder — ArchiNotch</b><small>Home design &amp; build planning platform · www.archinotch.com</small></li>
+        <li><span class="d">Dec 2025 – Present</span><b>Associate Estate (Technical) — REDAMCO</b><small>Ministry of Railways · Islamabad</small></li>
+        <li><span class="d">Aug 2024 – Oct 2025</span><b>BIM Engineer (part-time, remote) — BIMPACC</b><small>Full BIM delivery of a Government Primary School, KPK</small></li>
+        <li><span class="d">May 2018 – Dec 2025</span><b>Inspector of Works / Infrastructure Engineer</b><small>Pakistan Railways — track, stations, bridges, GIS land survey</small></li>
+        <li><span class="d">Mar 2017 – Jan 2018</span><b>Site Engineer (Civil) — Shah Zaman Constructions</b><small>DHA / Emaar housing project · Islamabad</small></li>
+        <li><span class="d">Oct 2013 – Jul 2016</span><b>Site Engineer (Civil) — Construction Invadar</b><small>Housing Directorate GHQ — Askari 5, 11 &amp; 14 · Rawalpindi</small></li>
+        <li><span class="d">May 2011 – Sep 2013</span><b>Site Engineer (Civil) — Al Raak International LLC</b><small>Sohar Steel Mill &amp; villas · Muscat &amp; Sohar, Oman</small></li>
+        <li style="padding-bottom:0"><span class="d">Jan 2010 – Jan 2011</span><b>Sub Engineer &amp; Site Supervisor</b><small>Al Subhan Corporation · IKSA Constructions · Rawalpindi</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">03</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 04 CERTIFICATIONS -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span class="on">About</span><span>Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content">
+    <p class="kicker">Credentials</p>
+    <h2 class="title">Certifications<em>.</em></h2>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 26px;">
+      <div class="card" style="border-color: rgba(217,182,93,.35); background: linear-gradient(140deg, rgba(217,182,93,.12), rgba(217,182,93,.02));">
+        <p class="h4">ISO 19650 information management</p>
+        <ul class="cert" style="margin-top:12px">
+          <li><div><b>Certified Information Manager — Level 1 Basics</b><small>Plannerly · ISO 19650</small></div><span class="y">2025</span></li>
+          <li><div><b>Certified Information Manager — Level 2 Advanced</b><small>Plannerly · ISO 19650</small></div><span class="y">2025</span></li>
+          <li><div><b>Certified Information Manager — Level 3 Expert</b><small>Plannerly · ISO 19650</small></div><span class="y">2025</span></li>
+          <li><div><b>Certified Information Manager — Certification Ready</b><small>Plannerly · ISO 19650</small></div><span class="y">2025</span></li>
+          <li><div><b>Mastering BIM with ISO 19650</b><small>BIMPACC</small></div><span class="y">2025</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="h4">Software, planning &amp; professional</p>
+        <ul class="cert" style="margin-top:12px">
+          <li><div><b>CanBIM Foundations Software Skills — Proficient (S4)</b><small>Skill Development Council Canada</small></div><span class="y">2025</span></li>
+          <li><div><b>Certificate in Autodesk Civil 3D</b><small>Skill Development Council Canada</small></div><span class="y">2025</span></li>
+          <li><div><b>Revit Architecture</b><small>PNY Trainings</small></div><span class="y">2024</span></li>
+          <li><div><b>AutoCAD 2D &amp; 3D</b><small>E-Hunar</small></div><span class="y">2024</span></li>
+          <li><div><b>AutoCAD, SketchUp &amp; Lumion: Full Architectural Course</b><small>Udemy</small></div><span class="y"></span></li>
+          <li><div><b>Diploma in Construction Management with Primavera P6</b><small>Primavera Institute</small></div><span class="y">2022</span></li>
+          <li><div><b>Graduate Engineering Technologist (life-time registration)</b><small>National Technology Council, Pakistan</small></div><span class="y">2022</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">04</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 05 SKILLS -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span class="on">About</span><span>Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content">
+    <p class="kicker">Tools</p>
+    <h2 class="title">Skills &amp; <em>expertise.</em></h2>
+    <div class="skills" style="margin-top:26px;">
+      <div class="sk"><div class="n">01</div><h3>Autodesk Revit</h3><p>3D modelling and BIM for architecture and structure. Accurate documentation, well-managed project data and smooth collaboration between design and construction teams.</p></div>
+      <div class="sk"><div class="n">02</div><h3>Navisworks Manage</h3><p>Model review, clash detection and coordination. Brings disciplines together to find conflicts early, with 4D simulation linked to the schedule.</p></div>
+      <div class="sk"><div class="n">03</div><h3>Primavera P6</h3><p>Planning, scheduling and resource management. Detailed timelines, critical path, progress tracking and on-time delivery.</p></div>
+      <div class="sk"><div class="n">04</div><h3>Autodesk Civil 3D</h3><p>Road design from surface to corridor: alignment, grading and drainage, with cut and fill quantities for planning and cost.</p></div>
+      <div class="sk"><div class="n">05</div><h3>AutoCAD</h3><p>Precise 2D and 3D drawings — architectural, structural and engineering plans that follow the project specification.</p></div>
+      <div class="sk"><div class="n">06</div><h3>ISO 19650</h3><p>Certified Information Manager (Levels 1–3). EIR, BEP, CDE workflows and asset information — efficient, compliant data management across the asset life cycle.</p></div>
+      <div class="sk"><div class="n">07</div><h3>Twinmotion</h3><p>Real-time rendering, walkthroughs, animations and photorealistic images for presentations and client approval.</p></div>
+      <div class="sk"><div class="n">08</div><h3>Autodesk Construction Cloud</h3><p>Streamlined project workflows: document control, issue tracking and shared, real-time project data for the whole team.</p></div>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">05</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 06 VILLA -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span>About</span><span class="on">Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content" style="display:grid; grid-template-columns: 470px 1fr; gap: 36px;">
+    <div>
+      <p class="kicker">Project 01 · Residential</p>
+      <h2 class="title">Villa <em>project.</em></h2>
+      <div class="tags"><span class="g">Autodesk Revit</span><span>Twinmotion</span><span>Architecture &amp; structure</span></div>
+      <div class="rule"></div>
+      <p class="p">A modern residential villa designed in Autodesk Revit, focused on space optimisation and sustainable design. The 3D model integrates detailed architectural and structural elements. Rendered in Twinmotion, the visuals offer realistic walkthroughs of the villa's interior and exterior.</p>
+      <p class="h4" style="margin-top:22px">Concept &amp; inspiration</p>
+      <p class="p">Modern minimalism: open, functional spaces that blend with the natural surroundings. Large windows and glass elements maximise natural light and connect inside and outside.</p>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.45fr 1fr; gap: 14px;">
+      <figure class="fr" style="grid-column: 1 / -1; margin:0;"><img src="img/villa-1.jpg" alt="Villa render in Twinmotion"><figcaption>Twinmotion render</figcaption></figure>
+      <figure class="fr" style="margin:0; background:#121829"><img src="img/villa-3.jpg" alt="Villa side view"></figure>
+      <figure class="fr" style="margin:0; background:#121829"><img src="img/villa-2.jpg" alt="Villa front elevation render"></figure>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">06</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 07 VILLA DETAILS -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span>About</span><span class="on">Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content" style="display:grid; grid-template-columns: 380px 1fr; gap: 30px;">
+    <figure class="fr white" style="margin:0;"><img src="img/villa-plan.jpg" alt="First floor plan"></figure>
+    <div style="display:grid; grid-template-rows: auto 1fr; gap: 18px;">
+      <div>
+        <p class="kicker">Project 01 · Villa</p>
+        <h2 class="title" style="font-size:46px">Final design <em>&amp; details.</em></h2>
+        <p class="p" style="margin-top:14px; max-width: 700px;">The final design emphasises space and comfort, with an open-plan layout and modern materials. Large balconies and glass railings give open views, while neutral tones and quality finishes create a calm, elegant home that suits the landscape.</p>
+      </div>
+      <div style="display:grid; grid-template-columns: 1.6fr .8fr .8fr; gap: 14px;">
+        <figure class="fr" style="margin:0; background:#121829"><img src="img/villa-iso.jpg" alt="Revit 3D isometric of the villa" style="object-fit:contain; padding: 10px"><figcaption>Revit 3D model</figcaption></figure>
+        <figure class="fr white" style="margin:0"><img src="img/villa-plan-2.jpg" alt="Plan drawing" style="padding:8px"></figure>
+        <figure class="fr white" style="margin:0"><img src="img/villa-plan-3.jpg" alt="Plan drawing" style="padding:8px"></figure>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">07</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 08 SCHOOL -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span>About</span><span class="on">Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content" style="display:grid; grid-template-columns: 470px 1fr; gap: 36px;">
+    <div>
+      <p class="kicker">Project 02 · Educational</p>
+      <h2 class="title" style="font-size:46px">Government Primary School, <em>KPK.</em></h2>
+      <div class="tags"><span class="g">Revit</span><span>Primavera P6</span><span>Navisworks 4D</span><span>Twinmotion</span></div>
+      <div class="rule"></div>
+      <p class="p">The school was modelled in Revit, with the schedule managed in Primavera P6. A 4D simulation in Navisworks showed the construction sequence, and Twinmotion renders supported coordination and client approval. Clash resolution in Navisworks cut site rework by about 15%.</p>
+      <p class="h4" style="margin-top:20px">Concept &amp; inspiration</p>
+      <p class="p">A functional, sustainable learning environment: open, airy classrooms with plenty of natural light, local architectural elements, and modern infrastructure that sits well in its landscape — a comfortable, inspiring place for students.</p>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.25fr 1fr; gap: 14px;">
+      <figure class="fr" style="grid-column: 1 / -1; margin:0; background:#121829"><img src="img/school-elev.jpg" alt="School front elevation" style="object-fit:contain"><figcaption>Front elevation · Revit</figcaption></figure>
+      <figure class="fr" style="margin:0"><img src="img/school-aerial.jpg" alt="Aerial render of the school"><figcaption>Twinmotion render</figcaption></figure>
+      <figure class="fr" style="margin:0"><img src="img/school-interior.jpg" alt="Interior view of the school"><figcaption>Interior view</figcaption></figure>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">08</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 09 STRUCTURE -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span>About</span><span class="on">Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content" style="display:grid; grid-template-columns: 430px 1fr; gap: 32px;">
+    <div>
+      <p class="kicker">Project 02 · Structure</p>
+      <h2 class="title">Structural <em>model.</em></h2>
+      <div class="tags"><span class="g">Revit Structure</span><span>RCC frame</span><span>Coordination</span></div>
+      <div class="rule"></div>
+      <p class="p">The structural model of the school was built in Revit with precision: foundations, columns, beams and slabs, checked for structural integrity and local building codes. Revit tools helped optimise material use, simplify the construction process and give clear documentation for coordination with other disciplines.</p>
+      <p class="h4" style="margin-top:20px">Concept &amp; inspiration</p>
+      <p class="p">Stability, durability and cost-efficiency. A reinforced-concrete frame with carefully planned foundations, beams and columns for long-term strength — coordinated in the model to avoid conflicts and keep construction smooth and safe.</p>
+    </div>
+    <div style="display:grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr 1fr; gap: 12px;">
+      <figure class="fr" style="grid-row: span 2; margin:0;"><img src="img/struct-1.jpg" alt="Revit 3D structural model" style="object-position: 40% 50%"><figcaption>Revit 3D structure</figcaption></figure>
+      <figure class="fr white" style="grid-row: span 2; margin:0;"><img src="img/struct-5.jpg" alt="Foundation plan"><figcaption>Foundation layout</figcaption></figure>
+      <figure class="fr" style="margin:0;"><img src="img/struct-2.jpg" alt="Structural elevation in Revit" style="object-position: 60% 60%"></figure>
+      <figure class="fr" style="margin:0;"><img src="img/struct-3.jpg" alt="Section detail in Revit" style="object-position: 50% 60%"></figure>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">09</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 10 NAVISWORKS 4D -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span>About</span><span class="on">Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content">
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; height: 292px;">
+      <figure class="fr contain" style="margin:0; background:#121829"><img src="img/4d-3.jpg" alt="Completed school model" style="padding:14px"><figcaption>Complete model</figcaption></figure>
+      <figure class="fr contain" style="margin:0; background:#121829"><img src="img/4d-1.jpg" alt="4D stage: foundations" style="padding:14px"><figcaption>Stage 1 · Foundations</figcaption></figure>
+      <figure class="fr contain" style="margin:0; background:#121829"><img src="img/4d-4.jpg" alt="4D stage: columns" style="padding:14px"><figcaption>Stage 2 · Columns</figcaption></figure>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 14px; margin-top: 14px; height: 262px;">
+      <figure class="fr contain" style="margin:0; background:#121829"><img src="img/4d-5.jpg" alt="4D stage: slabs and frame" style="padding:14px"><figcaption>Stage 3 · Frame &amp; slabs</figcaption></figure>
+      <figure class="fr contain" style="margin:0; background:#121829"><img src="img/4d-2.jpg" alt="4D stage: boundary wall" style="padding:14px"><figcaption>Stage 4 · Boundary wall</figcaption></figure>
+      <div class="card" style="display:flex; flex-direction:column; justify-content:center;">
+        <p class="kicker">Project 02 · 4D BIM</p>
+        <h2 class="title" style="font-size:38px">Navisworks <em>4D simulation.</em></h2>
+        <p class="p" style="margin-top:12px; font-size:12.6px">The 4D simulation linked the construction schedule to the 3D model. It helped find potential conflicts, optimise the task sequence and keep the project on time — giving every stakeholder a clear view of the whole build and enabling early decisions on scheduling challenges.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">10</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 11 PRIMAVERA P6 -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span>About</span><span class="on">Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content" style="display:grid; grid-template-columns: 1fr 430px; gap: 32px;">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.3fr 1fr; gap: 12px;">
+      <figure class="fr" style="grid-column: 1 / -1; margin:0; background:#fff"><img src="img/p6-1.jpg" alt="Primavera P6 activities and Gantt chart" style="object-position: 0 0"><figcaption>Activities, WBS &amp; Gantt</figcaption></figure>
+      <figure class="fr" style="margin:0; background:#fff"><img src="img/p6-3.jpg" alt="Primavera P6 schedule" style="object-position: 0 0"></figure>
+      <figure class="fr" style="margin:0; background:#fff"><img src="img/p6-4.jpg" alt="Primavera P6 schedule detail" style="object-position: 0 0"></figure>
+    </div>
+    <div>
+      <p class="kicker">Project 02 · Planning</p>
+      <h2 class="title">Primavera <em>P6.</em></h2>
+      <div class="tags"><span class="g">12-month programme</span><span>WBS</span><span>Critical path</span><span>Resources</span></div>
+      <div class="rule"></div>
+      <p class="p">Scheduling and planning for the school were managed in Primavera P6 on a 12-month timeline. Key tasks and milestones were planned from site preparation to final handover, with resource allocation, task dependencies and critical-path analysis. Regular monitoring and updates kept every phase on track while meeting quality and safety standards.</p>
+      <p class="h4" style="margin-top:20px">Concept &amp; inspiration</p>
+      <p class="p">Efficient resources and timely completion: detailed planning, precise task sequencing and resource allocation so each phase met the 12-month timeline, with fewer delays and smooth coordination from site preparation to handover.</p>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">11</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 12 AUTOCAD -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span>About</span><span class="on">Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content" style="display:grid; grid-template-columns: 330px 1fr 330px; gap: 26px;">
+    <figure class="fr white" style="margin:0"><img src="img/cad-3d.jpg" alt="Corner elevation drawing"><figcaption>Corner elevation</figcaption></figure>
+    <div style="display:flex; flex-direction:column;">
+      <p class="kicker">Project 03 · Residential · 30 × 60 ft</p>
+      <h2 class="title">AutoCAD <em>project.</em></h2>
+      <div class="tags"><span class="g">AutoCAD</span><span>Architectural</span><span>Structural details</span></div>
+      <div class="rule"></div>
+      <p class="p">A spacious 30 × 60 ft residential house designed in AutoCAD. The design makes the most of the space with a modern, functional layout: well-defined zones for living, dining and private rooms, with careful attention to natural light and ventilation.</p>
+      <p class="p" style="margin-top:10px">The detailed drawing set — plans, elevations and structural details — keeps construction accurate and gives a solid base for a smooth building process.</p>
+    </div>
+    <figure class="fr white" style="margin:0"><img src="img/cad-furniture.jpg" alt="Ground floor furniture layout"><figcaption>Furniture layout</figcaption></figure>
+  </div>
+  <div class="ft"><span class="pg">12</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 13 AUTOCAD DETAILS -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span>About</span><span class="on">Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content" style="display:grid; grid-template-columns: 300px 1fr 300px; gap: 24px;">
+    <figure class="fr white" style="margin:0"><img src="img/cad-grid.jpg" alt="Ground floor wall grid plan"><figcaption>Wall grid plan</figcaption></figure>
+    <div style="display:grid; grid-template-rows: auto 1fr; gap: 16px;">
+      <div>
+        <p class="kicker">Project 03 · House</p>
+        <h2 class="title" style="font-size:44px">Final design <em>&amp; details.</em></h2>
+        <p class="p" style="margin-top:12px">An open-plan layout with a large living room, drawing room and three bedrooms. The modern facade blends stone and glass, and the outdoor areas include a car porch and a front lawn — functional and attractive, comfortable and stylish.</p>
+      </div>
+      <figure class="fr white" style="margin:0"><img src="img/cad-details.jpg" alt="Sectional details of stairs and columns" style="object-fit:cover; object-position: 50% 30%"><figcaption>Stair &amp; column details</figcaption></figure>
+    </div>
+    <figure class="fr white" style="margin:0"><img src="img/cad-dim.jpg" alt="Ground floor dimension plan"><figcaption>Dimension plan</figcaption></figure>
+  </div>
+  <div class="ft"><span class="pg">13</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 14 CIVIL 3D -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span>About</span><span class="on">Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content" style="display:grid; grid-template-columns: 1fr 470px; gap: 30px;">
+    <div style="display:grid; grid-template-rows: 1fr auto; gap: 18px;">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <figure class="fr contain" style="margin:0; background:#121829"><img src="img/c3d-surface.jpg" alt="Existing ground surface with road alignment" style="padding:12px"><figcaption>Surface &amp; alignment</figcaption></figure>
+        <figure class="fr white" style="margin:0"><img src="img/c3d-volumes.jpg" alt="Volume tables by station" style="padding:10px"><figcaption>Volumes by station</figcaption></figure>
+      </div>
+      <figure class="fr white" style="margin:0; height: 150px"><img src="img/c3d-profile.jpg" alt="Road profile" style="padding:8px"><figcaption>Profile view</figcaption></figure>
+    </div>
+    <div>
+      <p class="kicker">Project 04 · Road infrastructure</p>
+      <h2 class="title">Civil 3D <em>project.</em></h2>
+      <div class="tags"><span class="g">Autodesk Civil 3D</span><span>Surface</span><span>Corridor</span><span>Cut &amp; fill</span></div>
+      <div class="rule"></div>
+      <p class="p">A complete road designed in Autodesk Civil 3D, from surface creation to corridor modelling. A detailed surface was built from the existing topography, then assemblies defined the cross-section geometry. With these assemblies I built a corridor to model the road's profile and alignment.</p>
+      <p class="p" style="margin-top:10px">Earthwork quantities — cut and fill volumes — were then calculated for accurate material estimates and efficient construction planning.</p>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">14</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 15 CIVIL 3D DETAILS -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span>About</span><span class="on">Projects</span><span>Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content" style="display:grid; grid-template-columns: 1.25fr 1fr; gap: 28px;">
+    <div style="display:grid; grid-template-rows: 1fr auto; gap: 18px;">
+      <figure class="fr contain" style="margin:0; background:#121829"><img src="img/c3d-sections.jpg" alt="Cross sections along the road" style="padding:12px"><figcaption>Cross sections</figcaption></figure>
+      <div>
+        <p class="kicker">Project 04 · Road</p>
+        <h2 class="title" style="font-size:44px">Final design <em>&amp; details.</em></h2>
+        <p class="p" style="margin-top:12px">The surface model gives accurate grading, while the corridor brings together pavement, shoulder and ditch. The assembly defines the cross-sections for correct road geometry and drainage. Cut and fill calculations optimise material use and cost — with a design that puts safety, access, durability, the environment and traffic flow first.</p>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-rows: 1fr 1.25fr; gap: 14px;">
+      <figure class="fr contain" style="margin:0; background:#121829"><img src="img/c3d-assembly.jpg" alt="Road assembly with cut and fill slopes" style="padding:12px"><figcaption>Assembly · cut &amp; fill</figcaption></figure>
+      <figure class="fr white" style="margin:0"><img src="img/c3d-earthwork.jpg" alt="Earthwork summary table" style="padding:10px"><figcaption>Earthwork summary</figcaption></figure>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">15</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 16 CERTIFICATES WALL -->
+<section class="slide">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span>About</span><span>Projects</span><span class="on">Certificates</span><span>Contact</span></div>
+  </div>
+  <div class="content">
+    <p class="kicker">Certificates</p>
+    <h2 class="title">Achievements<em>.</em></h2>
+    <div class="wall" style="margin-top:20px;">
+      <figure><div class="fr"><img src="img/cert-preston.jpg" alt=""></div><figcaption><b>BS (Hons) Civil Technology</b>Preston University</figcaption></figure>
+      <figure><div class="fr"><img src="img/cert-brains-pgd.jpg" alt=""></div><figcaption><b>PGD — BIM &amp; CM</b>BRAINS Institute, Peshawar</figcaption></figure>
+      <figure><div class="fr"><img src="img/cert-brains-transcript.jpg" alt=""></div><figcaption><b>PGD transcript</b>BRAINS Institute, Peshawar</figcaption></figure>
+      <figure><div class="fr"><img src="img/cert-plannerly-l1.jpg" alt=""></div><figcaption><b>Information Manager L1</b>Plannerly · ISO 19650</figcaption></figure>
+      <figure><div class="fr"><img src="img/cert-plannerly-l2.jpg" alt=""></div><figcaption><b>Information Manager L2</b>Plannerly · ISO 19650</figcaption></figure>
+      <figure><div class="fr"><img src="img/cert-bimpacc.jpg" alt=""></div><figcaption><b>ISO 19650 for BIM</b>BIMPACC</figcaption></figure>
+      <figure><div class="fr"><img src="img/cert-sdc-civil3d.jpg" alt=""></div><figcaption><b>Autodesk Civil 3D</b>Skill Development Council Canada</figcaption></figure>
+      <figure><div class="fr"><img src="img/cert-pny-revit.jpg" alt=""></div><figcaption><b>Revit Architecture</b>PNY Trainings</figcaption></figure>
+      <figure><div class="fr"><img src="img/cert-autocad.jpg" alt=""></div><figcaption><b>AutoCAD 2D &amp; 3D</b>E-Hunar</figcaption></figure>
+      <figure><div class="fr"><img src="img/cert-udemy.jpg" alt=""></div><figcaption><b>AutoCAD, SketchUp &amp; Lumion</b>Udemy</figcaption></figure>
+      <figure><div class="fr"><img src="img/cert-primavera.jpg" alt=""></div><figcaption><b>Primavera P6 Diploma</b>Primavera Institute</figcaption></figure>
+      <figure><div class="fr"><img src="img/cert-ntc.jpg" alt=""></div><figcaption><b>Engineering Technologist</b>National Technology Council</figcaption></figure>
+    </div>
+  </div>
+  <div class="ft"><span class="pg">16</span><span>engrwaqas034@gmail.com · +92 345 5862998</span><span class="links"><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">LinkedIn</a></span></div>
+</section>
+
+<!-- ===================================================== 17 CONTACT -->
+<section class="slide cover">
+  <div class="hd">
+    <div class="brand"><div class="mono">MW</div><div><b>Muhammad Waqas</b><small>BIM Portfolio</small></div></div>
+    <div class="tabs"><span>Cover</span><span>About</span><span>Projects</span><span>Certificates</span><span class="on">Contact</span></div>
+  </div>
+  <div class="halo"></div>
+  <img class="me" src="img/waqas-cutout.webp" alt="Muhammad Waqas">
+  <div class="left" style="top: 110px; width: 640px;">
+    <p class="kicker">Contact</p>
+    <h2 class="big" style="font-size: 80px">Let's build <em>something that lasts.</em></h2>
+    <ul class="contact-list">
+      <li><span>Phone</span><div>+92 345 5862998</div></li>
+      <li><span>Email</span><a href="mailto:engrwaqas034@gmail.com">engrwaqas034@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/muhammad-waqas-27b232214/">linkedin.com/in/muhammad-waqas-27b232214</a></li>
+      <li><span>Portfolio</span><a href="https://engrwaqas034-ai.github.io/Personal_Portfolio/">engrwaqas034-ai.github.io/Personal_Portfolio</a></li>
+      <li><span>Location</span><div>Islamabad, Pakistan</div></li>
+    </ul>
+  </div>
+  <div class="ft"><span class="pg">17</span><span>Founder of ArchiNotch · <a href="https://www.archinotch.com" style="color:var(--gold-2)">www.archinotch.com</a></span><span></span></div>
+</section>
+
+</body>
+</html>
